@@ -6,6 +6,12 @@ Required:
     - namespace_name
     - partner_namespace_id
     - resource_group_name
+Optional:
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -13,6 +19,12 @@ EOT
     namespace_name       = string
     partner_namespace_id = string
     resource_group_name  = string
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
